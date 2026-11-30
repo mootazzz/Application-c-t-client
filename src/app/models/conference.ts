@@ -2,12 +2,13 @@
 
 export class Conference {
 
+  id:number;
   title: string;
   description: string;
   date: string;
   nbrMax:number;
   nbrReservation: number;
-  Picture: string;
+  picture: string;
  // constructor(title: string, description: string, date: Date){}
 
 

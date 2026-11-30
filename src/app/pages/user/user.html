@@ -1,37 +1,49 @@
-<div class="row">
+<h2 class="page-title">Mon Espace</h2>
 
-  <div class="col-md-4">
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title">PROFIL UTILISATEUR</h5>
-        <p class="card-text">Nom : {{ user.nom }}</p>
-        <p class="card-text">Email : {{ user.email }}</p>
-      </div>
+<div class="cards">
+
+  <!-- Profil -->
+  <div class="card-user">
+    <div class="card-head">Profil utilisateur</div>
+    <div class="card-content">
+      <p class="info"><span>Nom</span> <strong>{{ user.nom }}</strong></p>
+      <p class="info"><span>Email</span> <strong>{{ user.email }}</strong></p>
     </div>
   </div>
 
-  <div class="col-md-4">
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title">LISTE DES AMIS</h5>
+  <!-- Amis -->
+  <div class="card-user">
+    <div class="card-head">Liste des amis</div>
+    <div class="card-content">
+      <ul class="friends">
         @for (ami of user.amis; track ami) {
-          <p class="card-text">{{ ami }}</p>
+          <li>{{ ami }}</li>
+        } @empty {
+          <li class="empty">Aucun ami pour le moment.</li>
         }
-      </div>
+      </ul>
     </div>
   </div>
 
-  <div class="col-md-4">
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title">NOTIFICATIONS</h5>
-        <p class="card-text">Vous avez {{ user.nbNotifications }} nouvelles notifications.</p>
-        <button class="btn btn-small btn-success" (click)="toggle()">Afficher les notifications</button>
-        @if (afficher) {
-          <p class="card-text mt-2">Nouvelle conference ajoutee</p>
-          <p class="card-text">Votre inscription est confirme</p>
-        }
-      </div>
+  <!-- Notifications -->
+  <div class="card-user">
+    <div class="card-head">
+      Notifications
+      <span class="badge-count">{{ user.nbNotifications }}</span>
+    </div>
+    <div class="card-content">
+      <p class="text">Vous avez {{ user.nbNotifications }} nouvelles notifications.</p>
+
+      <button class="btn-notif" (click)="toggle()">
+        {{ afficher ? 'Masquer les notifications' : 'Afficher les notifications' }}
+      </button>
+
+      @if (afficher) {
+        <ul class="notif-list">
+          <li>Nouvelle conférence ajoutée</li>
+          <li>Votre inscription est confirmée</li>
+        </ul>
+      }
     </div>
   </div>
 

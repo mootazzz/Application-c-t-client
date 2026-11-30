@@ -1,0 +1,136 @@
+:host {
+  display: block;
+  min-height: auto;
+  padding: 2rem 1.5rem;
+  background: #f2f5fa;
+  color: #0e1b2c;
+  font-family: system-ui, sans-serif;
+}
+
+.detail {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #ff7a1a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: #e66500;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #d9e0ea;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(14, 27, 44, 0.08);
+}
+
+.card-top {
+  position: relative;
+}
+
+.card-img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.card-date {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  background: #ff7a1a;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.card-content {
+  padding: 1.5rem;
+}
+
+.card-title {
+  margin: 0 0 0.3rem;
+  font-size: 1.6rem;
+  color: #0e1b2c;
+}
+
+.card-full-date {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: #ff7a1a;
+}
+
+.card-text {
+  margin: 0 0 1.5rem;
+  line-height: 1.6;
+  color: #5a6779;
+}
+
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #d9e0ea;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #ff7a1a;
+}
+
+.bar-fill.full {
+  background: #c8332b;
+}
+
+.card-places {
+  margin: 0.5rem 0 1.2rem;
+  font-size: 0.85rem;
+  color: #5a6779;
+}
+
+.card-btn {
+  width: 100%;
+  padding: 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: #ff7a1a;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.card-btn:hover:not(:disabled) {
+  background: #e66500;
+}
+
+.card-btn:disabled {
+  background: #d9e0ea;
+  color: #8a95a6;
+  cursor: not-allowed;
+}
+
+.no-result {
+  padding: 3rem 2rem;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #d9e0ea;
+  border-radius: 14px;
+}
+
+.no-result p {
+  color: #5a6779;
+}

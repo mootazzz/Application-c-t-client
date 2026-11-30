@@ -1,21 +1,132 @@
-.row {
-  margin: 20px;
+:host {
+  display: block;
+  padding: 2rem 1.5rem;
+  background: #f2f5fa;
+  color: #0e1b2c;
+  font-family: system-ui, sans-serif;
 }
 
-.card {
-  height: 100%;
-  background-color: #e7f1ff;
-  border: none;
-  border-radius: 20px;
+.page-title {
   text-align: center;
-  transition: transform 0.2s;
+  margin: 0 0 2rem;
+  font-size: 2rem;
 }
 
-.card:hover {
-  transform: scale(1.03);
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: start;
 }
 
-.card-title {
-  color: #052c65;
-  font-weight: bold;
+.card-user {
+  background: #fff;
+  border: 1px solid #d9e0ea;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-user:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(14, 27, 44, 0.1);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.2rem;
+  background: #ff7a1a;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-count {
+  min-width: 1.6rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 20px;
+  background: #fff;
+  color: #ff7a1a;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.card-content {
+  padding: 1.2rem;
+}
+
+/* Profil */
+.info {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 0.8rem;
+}
+
+.info span {
+  font-size: 0.8rem;
+  color: #5a6779;
+}
+
+/* Amis */
+.friends {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.friends li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #d9e0ea;
+}
+
+.friends li:last-child {
+  border-bottom: 0;
+}
+
+.friends .empty {
+  color: #5a6779;
+}
+
+/* Notifications */
+.text {
+  margin: 0 0 1rem;
+  color: #5a6779;
+}
+
+.btn-notif {
+  width: 100%;
+  padding: 0.7rem;
+  border: 2px solid #ff7a1a;
+  border-radius: 8px;
+  background: transparent;
+  color: #ff7a1a;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-notif:hover {
+  background: #ff7a1a;
+  color: #fff;
+}
+
+.notif-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notif-list li {
+  margin-bottom: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-left: 4px solid #ff7a1a;
+  border-radius: 6px;
+  background: #fff4ec;
+  font-size: 0.9rem;
 }

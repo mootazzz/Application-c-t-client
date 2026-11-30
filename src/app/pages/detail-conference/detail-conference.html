@@ -1,0 +1,45 @@
+@if (conference) {
+  <div class="detail">
+    <a routerLink="/list-conf" class="back">← Retour à la liste</a>
+
+    <div class="card">
+
+      <div class="card-top">
+        <img class="card-img" [src]="conference.picture" [alt]="conference.title" />
+        <span class="card-date">{{ conference.date | date:'dd MMM' }}</span>
+      </div>
+
+      <div class="card-content">
+        <h2 class="card-title">{{ conference.title }}</h2>
+        <p class="card-full-date">{{ conference.date | date:'fullDate' }}</p>
+        <p class="card-text">{{ conference.description }}</p>
+
+        <div class="bar">
+          <div class="bar-fill"
+               [class.full]="conference.nbrReservation >= conference.nbrMax"
+               [style.width.%]="(conference.nbrReservation / conference.nbrMax) * 100"></div>
+        </div>
+        <p class="card-places">
+          {{ conference.nbrReservation }} / {{ conference.nbrMax }} réservations
+          ·
+          {{ conference.nbrMax - conference.nbrReservation > 0
+          ? (conference.nbrMax - conference.nbrReservation) + ' places restantes'
+          : 'Complet' }}
+        </p>
+
+        <button class="card-btn" [disabled]="conference.nbrReservation >= conference.nbrMax">
+          {{ conference.nbrReservation >= conference.nbrMax ? 'Complet' : 'Participer' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+} @else {
+  <div class="detail">
+    <div class="no-result">
+      <h2>Conférence introuvable</h2>
+      <p>Cette conférence n'existe pas ou a été supprimée.</p>
+      <a routerLink="/list-conf" class="back">← Retour à la liste</a>
+    </div>
+  </div>
+}
