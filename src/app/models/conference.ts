@@ -1,4 +1,6 @@
- export class Conference {
+//DTO : response backendSide
+
+export class Conference {
 
   title: string;
   description: string;
